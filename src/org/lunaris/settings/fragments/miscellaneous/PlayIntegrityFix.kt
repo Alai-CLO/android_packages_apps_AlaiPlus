@@ -561,14 +561,15 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         try {
             val am = requireContext().getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             am.forceStopPackage(VENDING_PACKAGE)
-            am.forceStopPackage(DROIDGUARD_PACKAGE)
-            am.forceStopPackage(GMS_PACKAGE)
-            am.forceStopPackage(GMS_PERSISTENT_PACKAGE)
-            am.forceStopPackage(RKPD_PACKAGE)
-            am.forceStopPackage(GSF_PACKAGE)
-            am.forceStopPackage(CONTACT_KEYS_PACKAGE)
-            am.forceStopPackage(SAFETY_CORE_PACKAGE)
-            am.forceStopPackage(VELVET_PACKAGE)
+            val procs = am.runningAppProcesses
+            if (procs != null) {
+                val iam = ActivityManager.getService()
+                for (info in procs) {
+                    if (info.processName == DROIDGUARD_PACKAGE) {
+                        iam.killApplicationProcess(info.processName, info.uid)
+                    }
+                }
+            }
         } catch (_: Exception) {}
     }
 
