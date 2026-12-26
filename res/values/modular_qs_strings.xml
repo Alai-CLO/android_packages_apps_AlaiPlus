@@ -5,7 +5,7 @@
 -->
 <resources>
     <string name="modular_qs_title">Modular QS panel</string>
-    <string name="modular_qs_summary">Tile shape, colors, rim, spacing and layout of the modular Quick Settings panel</string>
+    <string name="modular_qs_summary">Tile shape, colors, spacing and layout of the modular Quick Settings panel</string>
     <string name="modular_qs_preview_description">Preview of the modular Quick Settings panel</string>
     <string name="modular_qs_color_reset">Reset to default</string>
 
@@ -25,8 +25,6 @@
     <string name="modular_qs_active_gradient_summary">Gradient for active tiles and slider fills</string>
     <string name="modular_qs_tile_bg_title">Tile background gradient</string>
     <string name="modular_qs_tile_bg_summary">Gradient for tile, header button and notification backgrounds</string>
-    <string name="modular_qs_rim_title">Tile rim</string>
-    <string name="modular_qs_rim_summary">Edge highlight, glow, corners and rim color</string>
     <string name="modular_qs_behavior_title">Panel behavior</string>
     <string name="modular_qs_behavior_summary">Split panels, pages, animations and gestures</string>
     <string name="modular_qs_spacing_title">Spacing</string>
@@ -96,32 +94,6 @@
     <string name="modular_qs_tile_bg_enabled_summary">Apply a gradient to Quick Settings tiles and header buttons</string>
     <string name="modular_qs_tile_bg_notifications">Apply gradient to notifications</string>
     <string name="modular_qs_tile_bg_notifications_summary">Style notification backgrounds and footer buttons in the expanded shade</string>
-
-    <string name="modular_qs_rim_enabled">Enable tile rim</string>
-    <string name="modular_qs_rim_notifications">Apply rim to notifications</string>
-    <string name="modular_qs_rim_notifications_summary">Add a rim to notification backgrounds and footer buttons in the expanded shade</string>
-    <string name="modular_qs_rim_shape_category">Edge and glow</string>
-    <string name="modular_qs_rim_light_category">Light</string>
-    <string name="modular_qs_rim_color_category">Color</string>
-    <string name="modular_qs_rim_thickness">Edge width</string>
-    <string name="modular_qs_rim_glow_depth">Glow depth</string>
-    <string name="modular_qs_rim_glow_opacity">Glow opacity</string>
-    <string name="modular_qs_rim_top_opacity">Top opacity</string>
-    <string name="modular_qs_rim_bottom_opacity">Bottom opacity</string>
-    <string name="modular_qs_rim_side_opacity">Side opacity</string>
-    <string name="modular_qs_rim_corner_width">Corner width scale</string>
-    <string name="modular_qs_rim_corner_opacity">Corner opacity scale</string>
-    <string name="modular_qs_rim_corner_taper">Corner taper power</string>
-    <string name="modular_qs_rim_inset">Inset from edge</string>
-    <string name="modular_qs_rim_radius">Corner radius</string>
-    <string name="modular_qs_rim_match_surface">Match surface</string>
-    <string name="modular_qs_rim_intensity">Intensity</string>
-    <string name="modular_qs_rim_spread">Angular spread</string>
-    <string name="modular_qs_rim_direction">Rim direction</string>
-    <string name="modular_qs_rim_color_mode">Rim color mode</string>
-    <string name="modular_qs_rim_color">Rim color</string>
-    <string name="modular_qs_rim_midpoint">Gradient midpoint</string>
-    <string name="modular_qs_rim_end_position">End color position</string>
 
     <string name="modular_qs_animation_category">Animations</string>
     <string name="modular_qs_split_category">Split Quick Settings</string>
@@ -256,12 +228,6 @@
     <string-array name="modular_qs_tile_bg_auto_style_entries" translatable="false">
         <item>Light surface to deep surface</item>
         <item>Surface to accent tint</item>
-    </string-array>
-
-    <string-array name="modular_qs_rim_color_mode_entries" translatable="false">
-        <item>Solid color</item>
-        <item>Linear gradient</item>
-        <item>Sweep gradient</item>
     </string-array>
 
     <string-array name="modular_qs_page_indicator_entries" translatable="false">

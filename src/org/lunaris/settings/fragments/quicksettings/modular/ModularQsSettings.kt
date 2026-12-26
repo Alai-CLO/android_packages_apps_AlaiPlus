@@ -267,51 +267,6 @@ class ModularQsTileBackgroundSettings : ModularQsPage(R.xml.modular_qs_tile_back
 }
 
 @SearchIndexable
-class ModularQsRimSettings : ModularQsPage(R.xml.modular_qs_rim) {
-
-    override fun onPreferencesCreated() {
-        color(RimOption.START_COLOR.key) { RimOption.START_COLOR.default }
-        color(RimOption.END_COLOR.key) { RimOption.END_COLOR.default }
-    }
-
-    override fun updateState() {
-        val cos = Keys.secureBool(resolver, Keys.COS_TILE_BACKGROUND, false)
-        val rim = RimValues.read(resolver)
-        val shown = rim.enabled && !cos
-        findPreference<Preference>(RimOption.ENABLED.key)?.apply {
-            isEnabled = !cos
-            summary = if (cos) getString(R.string.modular_qs_cos_override_summary) else null
-        }
-        visible(RimOption.NOTIFICATIONS.key, shown)
-        visible(SHAPE_CATEGORY, shown)
-        visible(LIGHT_CATEGORY, shown)
-        visible(COLOR_CATEGORY, shown)
-        val mode = rim[RimOption.COLOR_MODE]
-        visible(RimOption.DIRECTION.key, rim[RimOption.SPREAD] < 360)
-        visible(RimOption.END_COLOR.key, mode != RimOption.SOLID)
-        visible(RimOption.GRADIENT_DIRECTION.key, mode != RimOption.SOLID)
-        visible(RimOption.GRADIENT_MIDPOINT.key, mode != RimOption.SOLID)
-        findPreference<Preference>(RimOption.START_COLOR.key)?.setTitle(
-            if (mode == RimOption.SOLID) R.string.modular_qs_rim_color
-            else R.string.modular_qs_gradient_start_color
-        )
-        findPreference<Preference>(RimOption.GRADIENT_MIDPOINT.key)?.setTitle(
-            if (mode == RimOption.SWEEP) R.string.modular_qs_rim_end_position
-            else R.string.modular_qs_rim_midpoint
-        )
-    }
-
-    companion object {
-        private const val SHAPE_CATEGORY = "modular_qs_rim_shape_category"
-        private const val LIGHT_CATEGORY = "modular_qs_rim_light_category"
-        private const val COLOR_CATEGORY = "modular_qs_rim_color_category"
-
-        @JvmField
-        val SEARCH_INDEX_DATA_PROVIDER = ModularQsSearchIndexProvider(R.xml.modular_qs_rim)
-    }
-}
-
-@SearchIndexable
 class ModularQsSpacingSettings : ModularQsPage(R.xml.modular_qs_spacing) {
     companion object {
         @JvmField
