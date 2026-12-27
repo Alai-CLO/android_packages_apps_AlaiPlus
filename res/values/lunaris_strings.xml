@@ -18,9 +18,9 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- Singularity -->
-    <string name="lunaris_dashboard_title">Singularity</string>
-    <string name="lunaris_dashboard_summary">Explore infinity</string>
+    <!-- AlaiPlus -->
+    <string name="lunaris_dashboard_title">AlaiPlus</string>
+    <string name="lunaris_dashboard_summary">Customize Alai CLO</string>
     <string name="about_device_name">Device</string>
 
     <!-- Categories -->
