@@ -115,7 +115,9 @@ public class Themes extends SettingsPreferenceFragment implements
 
         if (TextUtils.isEmpty(displayCutout)) {
             mShowCutoutForce = (Preference) findPreference(KEY_FORCE_FULL_SCREEN);
-            prefScreen.removePreference(mShowCutoutForce);
+            if (mShowCutoutForce != null) {
+                prefScreen.removePreference(mShowCutoutForce);
+            }
         }
 
         mFreeformBackend = findPreference(KEY_FREEFORM_BACKEND);

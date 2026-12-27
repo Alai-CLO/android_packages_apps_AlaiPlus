@@ -11,40 +11,11 @@
         android:key="ui_category"
         android:title="@string/ui_title">
 
-        <Preference
-            android:key="system_blur_settings"
-            android:title="@string/system_blur_settings_title"
-            android:summary="@string/system_blur_settings_summary"
-            android:fragment="org.lunaris.settings.fragments.themes.SystemBlurSettings" />
-
         <org.lunaris.settings.preferences.SystemSettingSwitchPreference
             android:key="oneui_collapsing_toolbar"
             android:title="@string/oneui_collapsing_toolbar_title"
             android:summary="@string/oneui_collapsing_toolbar_summary"
             android:defaultValue="false" />
-
-        <!-- Themes -->
-        <Preference
-            android:key="custom_system_theme"
-            android:title="@string/custom_system_theme_title"
-            android:summary="@string/custom_system_theme_summary">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="com.android.axion.axthemestore"
-                android:targetClass="com.android.axion.axthemestore.MainActivity" />
-        </Preference>
-
-        <!-- Monet Theme Engine -->
-        <Preference
-            android:key="monet_settings"
-            android:title="@string/monet_settings_title"
-            android:summary="@string/monet_settings_summary"
-            >
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="org.lunaris.monet"
-                android:targetClass="org.lunaris.monet.MainActivity" />
-        </Preference>
 
         <!-- Gradient Customization -->
         <Preference
@@ -99,21 +70,6 @@
             android:key="pulse_on_new_tracks"
             android:title="@string/pulse_on_new_tracks_title"
             android:summary="@string/pulse_on_new_tracks_summary" />
-
-        <org.lunaris.settings.preferences.SystemSettingPrimarySwitchPreference
-            android:key="edge_aurora_enabled"
-            android:title="@string/edge_aurora_title"
-            android:summary="@string/edge_aurora_summary"
-            android:defaultValue="false"
-            android:fragment="org.lunaris.settings.fragments.themes.EdgeAuroraSettings" />
-
-        <!-- Edge Light -->
-        <org.lunaris.settings.preferences.SystemSettingPrimarySwitchPreference
-            android:key="edge_light_enabled"
-            android:title="@string/edge_light_title"
-            android:summary="@string/edge_light_summary"
-            android:defaultValue="false"
-            android:fragment="org.lunaris.settings.fragments.themes.EdgeLightSettings" />
 
         <org.lunaris.settings.preferences.SecureSettingListPreference
             android:key="package_installer_style"
@@ -214,12 +170,6 @@
             android:defaultValue="true" />
 
         <Preference
-            android:key="video_wallpaper"
-            android:title="@string/video_wallpaper_category_title"
-            android:summary="@string/video_wallpaper_category_summary"
-            android:fragment="org.lunaris.settings.fragments.themes.VideoWallpaperFragment" />
-
-        <Preference
             android:key="wallpaper_settings"
             android:title="@string/wallpaper_settings_title"
             android:summary="@string/wallpaper_settings_summary"
@@ -253,12 +203,6 @@
             android:summary="@string/wireless_charging_dynamic_color_summary"
             android:defaultValue="true" />
 
-        <Preference
-            android:key="charging_animation_settings"
-            android:title="@string/charging_effect_title"
-            android:summary="@string/charging_effect_summary"
-            android:fragment="org.lunaris.settings.fragments.themes.ChargingAnimationSettings" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -286,16 +230,6 @@
             android:summary="@string/luminous_animations_summary"
             android:defaultValue="true" />
 
-        <!-- Display Cutout -->
-        <Preference
-            android:key="display_cutout_force_fullscreen_settings"
-            android:title="@string/display_cutout_force_fullscreen_title"
-            android:summary="@string/display_cutout_force_fullscreen_summary">
-            <intent android:action="android.intent.action.MAIN"
-                android:targetPackage="com.android.settings"
-                android:targetClass="org.lunaris.settings.fragments.themes.DisplayCutoutForceFullscreenActivity"/>
-        </Preference>
-
         <!-- Screen on animation -->
         <org.lunaris.settings.preferences.SystemSettingListPreference
             android:key="lockscreen_unlock_animation"
@@ -315,14 +249,6 @@
             android:title="@string/lockscreen_water_ripple_fullscreen_title"
             android:summary="@string/lockscreen_water_ripple_fullscreen_summary"
             android:defaultValue="false" />
-
-        <!-- Smart Pixels -->
-        <org.lunaris.settings.preferences.SecureSettingPrimarySwitchPreference
-            android:key="smart_pixel_filter_enabled"
-            android:title="@string/smart_pixels_title" 
-            android:summary="@string/smart_pixels_summary" 
-            android:defaultValue="false"
-            android:fragment="org.lunaris.settings.fragments.themes.SmartPixels" />
 
         <org.lunaris.settings.preferences.SystemSettingSwitchPreference
             android:key="compose_homepage_enabled"
