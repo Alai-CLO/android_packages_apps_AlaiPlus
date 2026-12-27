@@ -1514,6 +1514,7 @@
     <string name="status_bar_logo_style_ubuntu">Ubuntu</string>
     <string name="status_bar_logo_style_mint">Linux Mint</string>
     <string name="status_bar_logo_style_amogus">Amogus</string>
+    <string name="status_bar_logo_style_alai">Alai</string>
 
     <!-- Custom image logo style -->
     <string name="status_bar_logo_style_custom_image">Custom image</string>
