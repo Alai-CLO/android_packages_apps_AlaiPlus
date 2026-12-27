@@ -218,6 +218,13 @@ public class Buttons extends SettingsPreferenceFragment implements
             extrasCategory.removePreference(mSwapCapacitiveKeys);
         }
 
+        final Preference additionalButtons = extrasCategory.findPreference(KEY_ADDITIONAL_BUTTONS);
+        if (additionalButtons != null && additionalButtons.getIntent() != null) {
+            if (getPackageManager().resolveActivity(additionalButtons.getIntent(), 0) == null) {
+                extrasCategory.removePreference(additionalButtons);
+            }
+        }
+
         if (!hasHomeKey && !hasBackKey && !hasMenuKey && !hasAssistKey && !hasAppSwitchKey) {
             extrasCategory.removePreference(mAnbi);
             mAnbi = null;

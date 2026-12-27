@@ -61,6 +61,13 @@
             android:summary="@string/anbi_summary"
             android:defaultValue="false" />
 
+        <Preference
+            android:key="additional_buttons"
+            android:title="@string/additional_buttons_title">
+            <intent
+                android:action="org.lineageos.settings.device.ADDITIONAL_BUTTONS_SETTINGS" />
+        </Preference>
+
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/button_bezel_category">
