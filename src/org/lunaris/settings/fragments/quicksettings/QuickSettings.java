@@ -419,8 +419,10 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             updateBlurPreferences((Boolean) newValue);
             return true;
         } else if (KEY_QS_MIST_ENABLED.equals(preference.getKey())) {
-            updateMistDesignPreferences((Boolean) newValue);
-            SystemUtils.showSystemUiRestartDialog(getActivity());
+            boolean enabled = (Boolean) newValue;
+            Settings.System.putIntForUser(resolver, KEY_QS_MIST_ENABLED,
+                    enabled ? 1 : 0, UserHandle.USER_CURRENT);
+            updateMistDesignPreferences(enabled);
             return true;
         } else if (preference == mShowBrightnessSlider) {
             int value = Integer.parseInt((String) newValue);
