@@ -129,6 +129,14 @@
             android:defaultValue="false"
             android:fragment="org.lunaris.settings.fragments.miscellaneous.FileDockSettings" />
 
+        <!-- Parallel Space -->
+        <org.lunaris.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="parallel_space_enabled"
+            android:title="@string/parallel_space_title"
+            android:summary="@string/parallel_space_summary"
+            android:defaultValue="false"
+            android:fragment="org.lunaris.settings.fragments.miscellaneous.ParallelSpaceSettings" />
+
         <!-- Three fingers swipe action -->
         <ListPreference
             android:key="three_fingers_swipe"

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Alai CLO
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/parallel_space_title">
+
+    <org.lunaris.settings.preferences.SecureSettingMainSwitchPreference
+        android:key="parallel_space_enabled"
+        android:title="@string/enable"
+        android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:key="parallel_space_security_category"
+        android:title="@string/parallel_space_security_category">
+
+        <org.lunaris.settings.preferences.SecureSettingSwitchPreference
+            android:key="parallel_space_biometric"
+            android:title="@string/parallel_space_biometric_title"
+            android:summary="@string/parallel_space_biometric_summary"
+            android:defaultValue="true"
+            android:dependency="parallel_space_enabled" />
+
+        <org.lunaris.settings.preferences.SecureSettingSwitchPreference
+            android:key="parallel_space_lock_on_exit"
+            android:title="@string/parallel_space_lock_on_exit_title"
+            android:summary="@string/parallel_space_lock_on_exit_summary"
+            android:defaultValue="true"
+            android:dependency="parallel_space_enabled" />
+
+        <Preference
+            android:key="parallel_space_password"
+            android:title="@string/parallel_space_password_title"
+            android:summary="@string/parallel_space_password_unset_summary"
+            android:dependency="parallel_space_enabled" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="parallel_space_actions_category"
+        android:title="@string/parallel_space_actions_category">
+
+        <Preference
+            android:key="parallel_space_open"
+            android:title="@string/parallel_space_open_title"
+            android:summary="@string/parallel_space_open_summary"
+            android:dependency="parallel_space_enabled" />
+
+        <Preference
+            android:key="parallel_space_delete"
+            android:title="@string/parallel_space_delete_title"
+            android:summary="@string/parallel_space_delete_summary" />
+
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="parallel_space_footer"
+        android:title="@string/parallel_space_hint"
+        android:selectable="false" />
+
+</PreferenceScreen>
