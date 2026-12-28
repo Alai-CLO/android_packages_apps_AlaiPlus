@@ -52,6 +52,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         private const val STYLE_GEOFLOW = 7
         private const val STYLE_IMAGE_FLOW = 8
         private const val STYLE_IMAGE_LINEAR = 9
+        private const val STYLE_ALAI_WAVE = 10
         
         private fun getHiddenKeysForStyle(style: Int): List<String> {
             return when (style) {
@@ -73,6 +74,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
                     "charging_glow_intensity",
                     "charging_arc_count"
                 )
+                STYLE_ALAI_WAVE -> listOf("charging_ripple_opacity", "charging_arc_count")
                 else -> emptyList()
             }
         }
@@ -85,7 +87,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
                 val style = Settings.System.getInt(
                     context.contentResolver,
                     "charging_animation_style",
-                    STYLE_PLASMA
+                    STYLE_ALAI_WAVE
                 )
 
                 keys.addAll(getHiddenKeysForStyle(style))
@@ -127,7 +129,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         val style = Settings.System.getInt(
             contentResolver,
             "charging_animation_style",
-            STYLE_PLASMA
+            STYLE_ALAI_WAVE
         )
 
         when (style) {
@@ -179,6 +181,11 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
             STYLE_IMAGE_LINEAR -> {
                 rippleOpacityPref?.isVisible = false
                 glowIntensityPref?.isVisible = false
+                arcCountPref?.isVisible = false
+            }
+            STYLE_ALAI_WAVE -> {
+                rippleOpacityPref?.isVisible = false
+                glowIntensityPref?.isVisible = true
                 arcCountPref?.isVisible = false
             }
         }
