@@ -182,11 +182,11 @@
         android:title="@string/lock_screen_charging_category">
 
         <!-- Charging animation -->
-        <org.lunaris.settings.preferences.SystemSettingSwitchPreference
-            android:key="charging_animation"
+        <Preference
+            android:key="charging_animation_settings"
             android:title="@string/charging_animation_title"
             android:summary="@string/charging_animation_summary"
-            android:defaultValue="true" />
+            android:fragment="org.lunaris.settings.fragments.themes.ChargingAnimationSettings" />
 
         <org.lunaris.settings.preferences.SystemSettingListPreference
             android:key="wireless_charging_ripple_shape"
