@@ -76,6 +76,18 @@
             android:summary="@string/sound_summary"
             android:icon="@drawable/ic_homepage_sound"
             android:fragment="org.lunaris.settings.fragments.sound.Sound" />
+
+        <!-- Backup & restore -->
+        <Preference
+            android:key="alai_backup_restore"
+            android:title="@string/alai_backup_restore_title"
+            android:summary="@string/alai_backup_restore_summary"
+            android:icon="@drawable/ic_lunaris_miscellaneous"
+            android:persistent="false">
+            <intent
+                android:action="android.settings.APP_DATA_BACKUP_SETTINGS"
+                android:targetPackage="com.android.appdatabackup" />
+        </Preference>
             
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 

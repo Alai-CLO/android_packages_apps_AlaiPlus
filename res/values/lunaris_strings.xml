@@ -21,6 +21,8 @@
     <!-- AlaiPlus -->
     <string name="lunaris_dashboard_title">AlaiPlus</string>
     <string name="lunaris_dashboard_summary">Customize Alai CLO</string>
+    <string name="alai_backup_restore_title">Backup &amp; restore</string>
+    <string name="alai_backup_restore_summary">Save and restore Alai CLO settings, apps and data</string>
     <string name="about_device_name">Device</string>
 
     <!-- Categories -->
