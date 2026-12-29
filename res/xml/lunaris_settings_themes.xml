@@ -17,6 +17,12 @@
             android:summary="@string/oneui_collapsing_toolbar_summary"
             android:defaultValue="false" />
 
+        <org.lunaris.settings.preferences.SystemSettingSwitchPreference
+            android:key="alai_elasticity_enabled"
+            android:title="@string/alai_elasticity_title"
+            android:summary="@string/alai_elasticity_summary"
+            android:defaultValue="true" />
+
         <!-- Gradient Customization -->
         <Preference
             android:key="gradient_settings"
