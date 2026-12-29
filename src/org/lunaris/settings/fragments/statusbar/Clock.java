@@ -20,7 +20,10 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.DialogInterface.OnCancelListener;
+import android.database.ContentObserver;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.format.DateFormat;
@@ -38,10 +41,9 @@ import com.android.settings.SettingsPreferenceFragment;
 
 import org.lunaris.settings.preferences.CustomSeekBarPreference;
 import org.lunaris.settings.preferences.SystemSettingListPreference;
+import org.lunaris.settings.preferences.SystemSettingSwitchPreference;
 
 import java.util.Date;
-
-import org.lunaris.settings.preferences.SystemSettingListPreference;
 
 import com.android.internal.util.lunaris.VibrationUtils;
 
@@ -50,6 +52,7 @@ public class Clock extends SettingsPreferenceFragment
 
     private static final String TAG = "Clock";
 
+    private static final String CLOCK_SECONDS = "status_bar_clock_seconds";
     private static final String STATUS_BAR_AM_PM = "status_bar_am_pm";
     private static final String CLOCK_DATE_DISPLAY = "status_bar_clock_date_display";
     private static final String CLOCK_DATE_POSITION = "status_bar_clock_date_position";
@@ -60,11 +63,20 @@ public class Clock extends SettingsPreferenceFragment
     private static final int CLOCK_DATE_STYLE_UPPERCASE = 2;
     private static final int CUSTOM_CLOCK_DATE_FORMAT_INDEX = 18;
 
+    private SystemSettingSwitchPreference mClockSeconds;
     private SystemSettingListPreference mStatusBarAmPm;
     private SystemSettingListPreference mClockDateDisplay;
     private SystemSettingListPreference mClockDatePosition;
     private SystemSettingListPreference mClockDateStyle;
     private ListPreference mClockDateFormat;
+
+    private final ContentObserver mClockSecondsObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    updateClockSecondsState();
+                }
+            };
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -74,6 +86,7 @@ public class Clock extends SettingsPreferenceFragment
 
         ContentResolver resolver = getActivity().getContentResolver();
 
+        mClockSeconds = findPreference(CLOCK_SECONDS);
         mStatusBarAmPm =
                 (SystemSettingListPreference) findPreference(STATUS_BAR_AM_PM);
 
@@ -103,6 +116,36 @@ public class Clock extends SettingsPreferenceFragment
         parseClockDateFormats();
         mClockDateFormat.setEnabled(dateDisplay > 0);
         mClockDateFormat.setOnPreferenceChangeListener(this);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateClockSecondsState();
+        getContentResolver().registerContentObserver(
+                Settings.System.getUriFor(Settings.System.STATUS_BAR_CLOCK_SECONDS),
+                false,
+                mClockSecondsObserver);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        getContentResolver().unregisterContentObserver(mClockSecondsObserver);
+    }
+
+    private void updateClockSecondsState() {
+        if (mClockSeconds == null || getContext() == null) {
+            return;
+        }
+        final boolean showSeconds = Settings.System.getIntForUser(
+                getContext().getContentResolver(),
+                Settings.System.STATUS_BAR_CLOCK_SECONDS,
+                0,
+                UserHandle.USER_CURRENT) != 0;
+        if (mClockSeconds.isChecked() != showSeconds) {
+            mClockSeconds.setChecked(showSeconds);
+        }
     }
 
     @Override
