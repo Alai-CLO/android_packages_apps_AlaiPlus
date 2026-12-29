@@ -5,22 +5,16 @@
 
 package org.lunaris.settings.fragments.themes;
 
-import android.app.AlertDialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.database.ContentObserver;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -47,7 +41,6 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     private static final String KEY_PREVIEW = "system_blur_preview";
     private static final String KEY_PRESET_CATEGORY = "system_blur_preset_category";
     private static final String KEY_SYSTEM_BLUR_RADIUS = "system_blur_radius";
-    private static final String STATE_LIGHT_BACKDROP = "system_blur_light_backdrop";
     private static final float MAX_SYSTEM_BLUR_RADIUS_DP = 34f;
 
     private enum GlassPreset {
@@ -213,17 +206,11 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     private SystemBlurPreviewView mPreviewView;
     private TextView mHeaderSummary;
     private TextView mValuesSummary;
-    private Button mBackdropToggle;
-    private AlertDialog mValuesDialog;
-    private boolean mLightBackdrop;
     private boolean mObserving;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (savedInstanceState != null) {
-            mLightBackdrop = savedInstanceState.getBoolean(STATE_LIGHT_BACKDROP, false);
-        }
         mCustomization = AxBlurCustomization.getInstance(requireContext());
         addPreferencesFromResource(R.xml.system_blur_settings);
 
@@ -273,29 +260,8 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         mPreviewView = previewContainer.findViewById(R.id.system_blur_preview_view);
         mHeaderSummary = previewContainer.findViewById(R.id.system_blur_preview_header_summary);
         mValuesSummary = previewContainer.findViewById(R.id.system_blur_preview_values);
-        mBackdropToggle = previewContainer.findViewById(R.id.system_blur_preview_backdrop_toggle);
-        final View detailsButton = previewContainer.findViewById(R.id.system_blur_preview_details);
-
-        mPreviewView.setLightBackdrop(mLightBackdrop);
-        updateBackdropToggleLabel();
-
-        mBackdropToggle.setOnClickListener(v -> {
-            mLightBackdrop = !mLightBackdrop;
-            if (mPreviewView != null) {
-                mPreviewView.setLightBackdrop(mLightBackdrop);
-            }
-            updateBackdropToggleLabel();
-        });
-        mPreviewView.setOnClickListener(v -> showValuesDialog());
-        detailsButton.setOnClickListener(v -> showValuesDialog());
 
         refreshPreview();
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_LIGHT_BACKDROP, mLightBackdrop);
     }
 
     @Override
@@ -342,14 +308,9 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
 
     @Override
     public void onDestroyView() {
-        if (mValuesDialog != null) {
-            mValuesDialog.dismiss();
-            mValuesDialog = null;
-        }
         mPreviewView = null;
         mHeaderSummary = null;
         mValuesSummary = null;
-        mBackdropToggle = null;
         super.onDestroyView();
     }
 
@@ -467,13 +428,6 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         }
     }
 
-    private void updateBackdropToggleLabel() {
-        if (mBackdropToggle == null) return;
-        mBackdropToggle.setText(mLightBackdrop
-                ? R.string.system_blur_preview_use_dark_backdrop
-                : R.string.system_blur_preview_use_light_backdrop);
-    }
-
     private void refreshPreview() {
         if (!isAdded() || mPreviewView == null || mHeaderSummary == null || mValuesSummary == null) {
             return;
@@ -535,88 +489,6 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                 ? getString(preset.titleRes)
                 : getString(R.string.glass_effect_custom_label);
         return getString(R.string.glass_effect_style_title) + ": " + styleName;
-    }
-
-    private String buildDetailedValuesText(Context context) {
-        final ContentResolver resolver = context.getContentResolver();
-        final AxBlurCustomization.State state = mCustomization.getState();
-        final boolean dialogBlur = Settings.System.getInt(
-                resolver, Settings.System.DIALOG_BLUR_ENABLED, 1) != 0;
-        final boolean toastBlur = Settings.System.getInt(
-                resolver, Settings.System.TOAST_BLUR_ENABLED, 1) != 0;
-        final boolean powerMenuBlur = Settings.System.getInt(
-                resolver, Settings.System.POWER_MENU_BLUR_ENABLED, 1) != 0;
-        final boolean blurDisabled = isGlobalWindowBlurDisabled(context);
-        final float density = context.getResources().getDisplayMetrics().density;
-        final float defaultRadiusDp = readDefaultSystemBlurRadiusPx(context) / density;
-        final String on = getString(R.string.system_blur_preview_state_on);
-        final String off = getString(R.string.system_blur_preview_state_off);
-
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getString(R.string.glass_effect_enable_title)).append(": ")
-                .append(state.rim.enabled ? on : off).append('\n');
-        if (state.rim.enabled) {
-            final GlassPreset preset = detectPreset(resolver);
-            sb.append(getString(R.string.glass_effect_style_title)).append(": ")
-                    .append(preset != null
-                            ? getString(preset.titleRes)
-                            : getString(R.string.glass_effect_custom_label))
-                    .append('\n');
-        }
-        sb.append(getString(R.string.system_blur_radius_title)).append(": ");
-        if (blurDisabled) {
-            sb.append(getString(R.string.system_blur_preview_disabled_label));
-        } else if (state.radiusEnabled) {
-            sb.append(formatDecimal(state.getRadiusDp())).append(" dp");
-        } else {
-            sb.append(getString(R.string.system_blur_preview_default_label))
-                    .append(" (").append(formatDecimal(defaultRadiusDp)).append(" dp)");
-        }
-        sb.append("\n\n");
-        sb.append(getString(R.string.dialog_blur_title)).append(": ")
-                .append(dialogBlur ? on : off).append('\n');
-        sb.append(getString(R.string.toast_blur_title)).append(": ")
-                .append(toastBlur ? on : off).append('\n');
-        sb.append(getString(R.string.power_menu_blur_title)).append(": ")
-                .append(powerMenuBlur ? on : off);
-        return sb.toString();
-    }
-
-    private void showValuesDialog() {
-        if (!isAdded()) return;
-        final Context context = requireContext();
-        final String details = buildDetailedValuesText(context);
-        if (mValuesDialog != null) {
-            mValuesDialog.dismiss();
-        }
-        mValuesDialog = new AlertDialog.Builder(context)
-                .setTitle(R.string.system_blur_preview_dialog_title)
-                .setMessage(details)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNeutralButton(R.string.system_blur_preview_copy, (dialog, which) -> {
-                    final ClipboardManager clipboard =
-                            context.getSystemService(ClipboardManager.class);
-                    if (clipboard != null) {
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Glass effect", details));
-                        Toast.makeText(context, R.string.system_blur_preview_copied,
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(R.string.system_blur_preview_reset_rim, (dialog, which) ->
-                        resetGlassDefaults())
-                .show();
-    }
-
-    private void resetGlassDefaults() {
-        if (!isAdded()) return;
-        final Context context = requireContext();
-        final ContentResolver resolver = context.getContentResolver();
-        Settings.Global.putInt(resolver, AxBlurCustomization.RIM_COLOR,
-                AxBlurCustomization.DEFAULT_RIM_COLOR);
-        disableGlassEffect(resolver);
-        updatePresetVisibilityAndRadios(resolver, false);
-        Toast.makeText(context, R.string.system_blur_preview_rim_reset_done,
-                Toast.LENGTH_SHORT).show();
     }
 
     private static String formatDecimal(float value) {

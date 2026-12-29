@@ -16,14 +16,6 @@
     <!-- System blur live preview and current values UI -->
     <string name="system_blur_preview_title">Glass preview</string>
     <string name="system_blur_preview_description">Live preview of system blur and glass effect</string>
-    <string name="system_blur_preview_use_light_backdrop">Use light backdrop</string>
-    <string name="system_blur_preview_use_dark_backdrop">Use dark backdrop</string>
-    <string name="system_blur_preview_values_button">Values &amp; test</string>
-    <string name="system_blur_preview_dialog_title">Current glass values</string>
-    <string name="system_blur_preview_copy">Copy</string>
-    <string name="system_blur_preview_copied">Glass values copied to clipboard</string>
-    <string name="system_blur_preview_reset_rim">Turn off glass</string>
-    <string name="system_blur_preview_rim_reset_done">Glass effect reset</string>
     <string name="system_blur_preview_state_on">On</string>
     <string name="system_blur_preview_state_off">Off</string>
     <string name="system_blur_preview_default_label">Default</string>
