@@ -1353,6 +1353,7 @@
 
     <!-- Ripple Shape Options -->
     <string-array name="ripple_shape_entries">
+        <item>Disabled</item>
         <item>Circle</item>
         <item>Rounded Box</item>
         <item>Water ripple</item>
@@ -1361,6 +1362,7 @@
     </string-array>
 
     <string-array name="ripple_shape_values" translatable="false">
+        <item>-1</item>
         <item>0</item>
         <item>1</item>
         <item>2</item>
