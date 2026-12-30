@@ -20,10 +20,12 @@
 
         <!-- Top dark shade -->
         <View
+            android:id="@+id/anti_peep_preview_top_shade"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:layout_gravity="top"
-            android:background="#B3000000" />
+            android:background="#000000"
+            android:alpha="0.75" />
 
         <!-- Clear viewing slit -->
         <View
@@ -35,10 +37,12 @@
 
         <!-- Bottom dark shade -->
         <View
+            android:id="@+id/anti_peep_preview_bottom_shade"
             android:layout_width="match_parent"
             android:layout_height="104dp"
             android:layout_gravity="bottom"
-            android:background="#B3000000" />
+            android:background="#000000"
+            android:alpha="0.75" />
     </FrameLayout>
 
     <TextView

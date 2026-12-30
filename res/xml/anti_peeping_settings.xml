@@ -8,29 +8,59 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/anti_peeping_title">
 
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="anti_peep_preview"
-        android:layout="@layout/anti_peep_preview"
-        android:selectable="false" />
+    <PreferenceCategory
+        android:title="@string/anti_peeping_screen_category">
 
-    <org.lunaris.settings.preferences.SystemSettingSwitchPreference
-        android:key="anti_peep_enabled"
-        android:title="@string/anti_peeping_title"
-        android:summary="@string/anti_peeping_summary"
-        android:defaultValue="false" />
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="anti_peep_preview"
+            android:layout="@layout/anti_peep_preview"
+            android:selectable="false" />
 
-    <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
-        android:key="anti_peep_opacity"
-        android:title="@string/anti_peeping_opacity_title"
-        android:summary="@string/anti_peeping_opacity_summary"
-        settings:min="10"
-        android:max="95"
-        android:defaultValue="75"
-        settings:units="%" />
+        <org.lunaris.settings.preferences.SystemSettingSwitchPreference
+            android:key="anti_peep_enabled"
+            android:title="@string/anti_peeping_title"
+            android:summary="@string/anti_peeping_summary"
+            android:defaultValue="false" />
 
-    <Preference
-        android:key="anti_peep_reset"
-        android:title="@string/anti_peeping_reset_title"
-        android:summary="@string/anti_peeping_reset_summary" />
+        <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
+            android:key="anti_peep_opacity"
+            android:title="@string/anti_peeping_opacity_title"
+            android:summary="@string/anti_peeping_opacity_summary"
+            settings:min="10"
+            android:max="95"
+            android:defaultValue="75"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <Preference
+            android:key="anti_peep_reset"
+            android:title="@string/anti_peeping_reset_title"
+            android:summary="@string/anti_peeping_reset_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/anti_peeping_notif_category">
+
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="anti_peep_notif_preview"
+            android:layout="@layout/anti_peep_notif_preview"
+            android:selectable="false" />
+
+        <org.lunaris.settings.preferences.SystemSettingSwitchPreference
+            android:key="anti_peep_notif_enabled"
+            android:title="@string/anti_peeping_notif_title"
+            android:summary="@string/anti_peeping_notif_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
+            android:key="anti_peep_notif_strength"
+            android:title="@string/anti_peeping_notif_strength_title"
+            android:summary="@string/anti_peeping_notif_strength_summary"
+            settings:min="10"
+            android:max="95"
+            android:defaultValue="75"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+    </PreferenceCategory>
 
 </PreferenceScreen>

@@ -3339,12 +3339,19 @@
     <!-- Anti-Peeping -->
     <string name="anti_peeping_title">Anti-Peeping</string>
     <string name="anti_peeping_summary">Use Screen Shade to grey out what you don\'t want to see on screen.</string>
+    <string name="anti_peeping_screen_category">Screen shade</string>
     <string name="anti_peeping_preview_hint">Drag the handles vertically to resize the viewing window, horizontally to adjust transparency. Drag the exit button anywhere to move it or tap it to close.</string>
     <string name="anti_peeping_opacity_title">Shade opacity</string>
     <string name="anti_peeping_opacity_summary">Adjust how dark the screen shade overlay appears</string>
     <string name="anti_peeping_reset_title">Reset position</string>
     <string name="anti_peeping_reset_summary">Restore default viewing window, opacity and exit button position</string>
     <string name="anti_peeping_reset_done">Anti-Peeping position reset</string>
+    <string name="anti_peeping_notif_category">Notifications only</string>
+    <string name="anti_peeping_notif_title">Notification Anti-Peeping</string>
+    <string name="anti_peeping_notif_summary">Blur and shade notification cards in the shade, lock screen and heads-up popups. Automatically turns off when Anti-Peeping is enabled.</string>
+    <string name="anti_peeping_notif_preview_hint">Live preview of how notification cards appear when Notification Anti-Peeping is enabled.</string>
+    <string name="anti_peeping_notif_strength_title">Notification shade strength</string>
+    <string name="anti_peeping_notif_strength_summary">Adjust blur and shading intensity on notification cards</string>
 
     <!-- Parallel Space -->
     <string name="parallel_space_title">Parallel Space</string>
