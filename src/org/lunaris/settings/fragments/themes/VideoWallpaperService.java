@@ -49,6 +49,8 @@ import java.util.concurrent.Executors;
 
 public class VideoWallpaperService extends WallpaperService {
     private static final String TAG = "VideoWallpaperService";
+    private static final int MAX_UNLOCK_RETRIES = 5;
+    private static final long UNLOCK_RETRY_DELAY_MS = 100L;
 
     @Override
     public Engine onCreateEngine() {
@@ -75,7 +77,17 @@ public class VideoWallpaperService extends WallpaperService {
         private boolean mPauseOnLock = true;
         private float mSpeed = 1f;
         private int mLoadGeneration;
+        private int mUnlockRetries;
         private int mMessage = R.string.video_wallpaper_current_none;
+
+        private final Runnable mUnlockRetry = () -> {
+            if (mDestroyed) return;
+            updatePlayback();
+            if (mPauseOnLock && mVisible && mPower.isInteractive()
+                    && mKeyguard.isKeyguardLocked() && ++mUnlockRetries < MAX_UNLOCK_RETRIES) {
+                scheduleUnlockRetry();
+            }
+        };
 
         private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
                 (prefs, key) -> {
@@ -93,10 +105,21 @@ public class VideoWallpaperService extends WallpaperService {
             @Override
             public void onReceive(Context context, Intent intent) {
                 if (mDestroyed) return;
-                if (Intent.ACTION_USER_UNLOCKED.equals(intent.getAction())) {
+                String action = intent.getAction();
+                if (Intent.ACTION_USER_UNLOCKED.equals(action)) {
                     initPreferences();
                     reloadWallpaper();
+                } else if (Intent.ACTION_USER_PRESENT.equals(action)) {
+                    mUnlockRetries = 0;
+                    updatePlayback();
+                    if (mPauseOnLock && mVisible && mPower.isInteractive()
+                            && mKeyguard.isKeyguardLocked()) {
+                        scheduleUnlockRetry();
+                    }
                 } else {
+                    if (Intent.ACTION_SCREEN_OFF.equals(action)) {
+                        cancelUnlockRetry();
+                    }
                     updatePlayback();
                 }
             }
@@ -113,7 +136,9 @@ public class VideoWallpaperService extends WallpaperService {
             filter.addAction(Intent.ACTION_USER_PRESENT);
             filter.addAction(Intent.ACTION_SCREEN_ON);
             filter.addAction(Intent.ACTION_SCREEN_OFF);
-            registerReceiver(mScreenReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+            // ACTION_USER_PRESENT is sent by SystemUI (android.uid.systemui), not system_server,
+            // so RECEIVER_NOT_EXPORTED drops it via BroadcastSkipPolicy for uid 1000 Settings.
+            registerReceiver(mScreenReceiver, filter, Context.RECEIVER_EXPORTED);
         }
 
         private void initPreferences() {
@@ -170,6 +195,7 @@ public class VideoWallpaperService extends WallpaperService {
         public void onSurfaceDestroyed(SurfaceHolder holder) {
             ++mLoadGeneration;
             mLoading = false;
+            cancelUnlockRetry();
             releaseRenderer();
             mHolder = null;
             super.onSurfaceDestroyed(holder);
@@ -190,6 +216,16 @@ public class VideoWallpaperService extends WallpaperService {
 
         private boolean hasSurface() {
             return !mDestroyed && mHolder != null && mHolder.getSurface().isValid();
+        }
+
+        private void scheduleUnlockRetry() {
+            mHandler.removeCallbacks(mUnlockRetry);
+            mHandler.postDelayed(mUnlockRetry, UNLOCK_RETRY_DELAY_MS);
+        }
+
+        private void cancelUnlockRetry() {
+            mHandler.removeCallbacks(mUnlockRetry);
+            mUnlockRetries = 0;
         }
 
         private boolean shouldPlay() {
@@ -292,6 +328,9 @@ public class VideoWallpaperService extends WallpaperService {
         private void updatePlayback() {
             if (mDestroyed) return;
             boolean play = shouldPlay();
+            if (play || !mKeyguard.isKeyguardLocked()) {
+                cancelUnlockRetry();
+            }
             if (mPlayer != null && mPrepared) {
                 try {
                     if (play) {
