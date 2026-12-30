@@ -249,7 +249,7 @@
 
     <!-- Button settings -->
     <string name="extras_title">附加功能</string>
-    <string name="additional_buttons_title">附加按钮</string>
+    <string name="additional_buttons_title">三段式开关</string>
     <string name="hardware_keys_power_key_title">电源按钮</string>
     <string name="hardware_keys_home_key_title">主页按钮</string>
     <string name="hardware_keys_back_key_title">返回按钮</string>
