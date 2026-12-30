@@ -36,15 +36,15 @@ class ParallelSpaceSettings : SettingsPreferenceFragment() {
         deletePref = findPreference(KEY_DELETE)
 
         passwordPref?.setOnPreferenceClickListener {
-            launchLauncherAction(ACTION_SET_PASSWORD)
+            launchParallelSpaceAction(ACTION_SET_PASSWORD)
             true
         }
         openPref?.setOnPreferenceClickListener {
-            launchLauncherAction(ACTION_OPEN_SPACE)
+            launchParallelSpaceAction(ACTION_OPEN_SPACE)
             true
         }
         deletePref?.setOnPreferenceClickListener {
-            launchLauncherAction(ACTION_DELETE_SPACE)
+            launchParallelSpaceAction(ACTION_DELETE_SPACE)
             true
         }
     }
@@ -78,13 +78,19 @@ class ParallelSpaceSettings : SettingsPreferenceFragment() {
         )
     }
 
-    private fun launchLauncherAction(action: String) {
+    private fun launchParallelSpaceAction(action: String) {
         val intent = Intent(action).apply {
-            setPackage(LAUNCHER_PACKAGE)
+            setPackage(PARALLEL_SPACE_PACKAGE)
         }
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
+            Toast.makeText(
+                requireContext(),
+                R.string.parallel_space_launcher_missing,
+                Toast.LENGTH_SHORT,
+            ).show()
+        } catch (_: SecurityException) {
             Toast.makeText(
                 requireContext(),
                 R.string.parallel_space_launcher_missing,
@@ -96,13 +102,13 @@ class ParallelSpaceSettings : SettingsPreferenceFragment() {
     override fun getMetricsCategory(): Int = MetricsEvent.LUNARIS
 
     companion object {
-        private const val LAUNCHER_PACKAGE = "com.android.launcher3"
+        private const val PARALLEL_SPACE_PACKAGE = "com.alai.parallelspace"
         private const val ACTION_OPEN_SPACE =
-            "com.android.launcher3.action.PARALLEL_SPACE_OPEN"
+            "com.alai.action.PARALLEL_SPACE_OPEN"
         private const val ACTION_SET_PASSWORD =
-            "com.android.launcher3.action.PARALLEL_SPACE_SET_PASSWORD"
+            "com.alai.action.PARALLEL_SPACE_SET_PASSWORD"
         private const val ACTION_DELETE_SPACE =
-            "com.android.launcher3.action.PARALLEL_SPACE_DELETE"
+            "com.alai.action.PARALLEL_SPACE_DELETE"
 
         private const val SETTING_ENABLED = "parallel_space_enabled"
         private const val SETTING_HAS_PASSWORD = "parallel_space_has_password"

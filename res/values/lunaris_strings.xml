@@ -3370,7 +3370,7 @@
     <string name="parallel_space_delete_title">Delete Parallel Space</string>
     <string name="parallel_space_delete_summary">Remove cloned apps, data and files from Parallel Space</string>
     <string name="parallel_space_hint">Pinch out with two fingers on the home screen to unlock Parallel Space. Both spaces share your current wallpaper while keeping app data and files separated.</string>
-    <string name="parallel_space_launcher_missing">Alai Launcher is required to manage Parallel Space</string>
+    <string name="parallel_space_launcher_missing">Parallel Space is not installed</string>
 
     <!-- Disable USB mode picker bottomsheet -->
     <string name="disable_usb_mode_picker_title">Disable USB popup</string>
