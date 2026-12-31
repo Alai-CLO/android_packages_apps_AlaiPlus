@@ -16,8 +16,6 @@
 
 package org.lunaris.settings.fragments.statusbar
 
-import com.android.internal.util.lunaris.LunarisBarSettings
-
 internal const val LUNARIS_BAR_ORIGINAL = -1
 
 internal data class LunarisBarOption(
@@ -92,51 +90,12 @@ internal val lunarisBarShapeNames =
         "heart",
     )
 
-internal val lunarisBarGestureActions =
-    listOf(
-        "none",
-        "expand",
-        "dismiss",
-        "open_app",
-        "next_card",
-        "previous_card",
-        "play_pause",
-        "next_track",
-        "previous_track",
-        "flashlight",
-        "notifications",
-        "quick_settings",
-        "home",
-        "back",
-        "recents",
-        "lock",
-        "screenshot",
-        "settings",
-        "brightness_settings",
-        "volume_settings",
-        "wifi_settings",
-        "bluetooth_settings",
-        "internet_settings",
-        "location_settings",
-        "mute",
-        "auto_brightness",
-    )
-
 internal val lunarisBarAppearanceOptions =
     listOf(
         LunarisBarOption("theme", "choice", choices = listOf("follow_system", "light", "dark")),
-        LunarisBarOption("capsule_blur"),
-        LunarisBarOption("expanded_depth", default = 1),
-        LunarisBarOption("mini_shape", "choice", 2, choices = lunarisBarShapeNames),
-        LunarisBarOption("card_icon_shape", "choice", 2, choices = lunarisBarShapeNames),
-        LunarisBarOption("card_button_shape", "choice", 20, choices = lunarisBarShapeNames),
+        LunarisBarOption("capsule_blur", default = 1),
+        LunarisBarOption("companion", default = 1),
         LunarisBarOption("mini_alignment", "choice", choices = listOf("center", "left", "right")),
-        LunarisBarOption("mini_scale", "slider", 100, 70, 200),
-        LunarisBarOption(
-            "mini_scale_alignment",
-            "choice",
-            choices = listOf("center", "top", "bottom"),
-        ),
         LunarisBarOption(
             "status_bar_dynamic_island_width_scale",
             "slider",
@@ -153,64 +112,7 @@ internal val lunarisBarAppearanceOptions =
             140,
             system = true,
         ),
-        LunarisBarOption("offset_x", "slider", 0, -200, 200),
         LunarisBarOption("offset_y", "slider", 0, -24, 100),
-        LunarisBarOption("stacked_compact"),
-        LunarisBarOption(
-            "expanded_mode",
-            "choice",
-            default = 1,
-            choices = listOf("camera_attached", "independent"),
-        ),
-        LunarisBarOption(
-            "expanded_width",
-            "choice",
-            default = 1,
-            choices = listOf("full_width", "content_width"),
-        ),
-        LunarisBarOption(
-            "expanded_shape",
-            "choice",
-            default = 1,
-            choices = listOf("pill", "rounded_corner", "squircle"),
-        ),
-        LunarisBarOption("custom_radius", default = 1),
-        LunarisBarOption("camera_width", "slider", 25, 0, 120),
-        LunarisBarOption("camera_height", "slider", 24, 8, 64),
-        LunarisBarOption("corner_radius", "slider", 42, 0, 64),
-        LunarisBarOption("outline_width", "slider", 10, 0, 30),
-        LunarisBarOption("shadow_elevation", "slider", 12, 0, 32),
-        LunarisBarOption("collapsed_opacity", "slider", 0, 0, 100),
-        LunarisBarOption(
-            "collapsed_border",
-            "choice",
-            choices = listOf("filled", "one_dp", "two_dp", "three_dp"),
-        ),
-        LunarisBarOption("companion", default = 1),
-        LunarisBarOption("always_visible"),
-    )
-
-internal val lunarisBarMotionOptions =
-    listOf(
-        LunarisBarOption(
-            "animation_style",
-            "choice",
-            choices = listOf("original", "fruit", "robot", "coloros", "morph"),
-            values =
-                listOf(LUNARIS_BAR_ORIGINAL, 0, 1, 2, LunarisBarSettings.ANIMATION_STYLE_MORPH),
-        ),
-        LunarisBarOption("animation_speed", "slider", 100, 50, 200),
-        LunarisBarOption(
-            "animation_bounce",
-            "choice",
-            1,
-            choices = listOf("no_bounce", "normal_bounce", "high_bounce"),
-        ),
-        LunarisBarOption("status_glow", default = 1),
-        LunarisBarOption("progress_glow"),
-        LunarisBarOption("reduce_motion"),
-        LunarisBarOption("haptics", default = 1),
-        LunarisBarOption("mini_fade", default = 1),
     )
 
 internal val lunarisBarMediaOptions =
@@ -222,28 +124,11 @@ internal val lunarisBarMediaOptions =
                 listOf("glass_glow", "none", "cover", "blurred_cover", "waves", "gradient"),
             values = listOf(LUNARIS_BAR_ORIGINAL, 0, 1, 2, 3, 4),
         ),
-        LunarisBarOption("artwork_shape", "choice", 4, choices = lunarisBarShapeNames),
-        LunarisBarOption("media_button_shape", "choice", 2, choices = lunarisBarShapeNames),
-        LunarisBarOption("player_icon", "choice", choices = listOf("app_icon", "app_name", "none")),
-        LunarisBarOption("media_haptics", default = 1),
-        LunarisBarOption("media_artwork_colors"),
-        LunarisBarOption("rotate_artwork", default = 1),
+        LunarisBarOption("media_mini", default = 1),
         LunarisBarOption("equalizer", default = 1),
-        LunarisBarOption("media_slider", default = 1),
-        LunarisBarOption("media_thin_border", default = 1),
+        LunarisBarOption("rotate_artwork", default = 1),
         LunarisBarOption("media_hide_paused"),
         LunarisBarOption("media_hide_delay", "slider", 0, 0, 300),
-        LunarisBarOption("media_mini", default = 1),
-        LunarisBarOption("media_mini_custom"),
-        LunarisBarOption("media_mini_left_shape", "choice", 2, choices = lunarisBarShapeNames),
-        LunarisBarOption("media_mini_right_shape", "choice", 2, choices = lunarisBarShapeNames),
-        LunarisBarOption(
-            "media_mini_right",
-            "choice",
-            1,
-            choices = listOf("app_icon", "equalizer"),
-        ),
-        LunarisBarOption("media_mini_artwork_colors"),
         LunarisBarOption("status_bar_dynamic_island_lyrics", system = true),
     )
 

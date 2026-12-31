@@ -28,30 +28,6 @@
         </Preference>
 
         <Preference
-            android:key="colors"
-            android:title="@string/lunaris_bar_colors"
-            android:fragment="org.lunaris.settings.fragments.statusbar.DynamicIslandSettings"
-            android:summary="@string/lunaris_bar_colors_description">
-
-            <extra
-                android:name="page"
-                android:value="colors" />
-
-        </Preference>
-
-        <Preference
-            android:key="motion"
-            android:title="@string/lunaris_bar_motion"
-            android:fragment="org.lunaris.settings.fragments.statusbar.DynamicIslandSettings"
-            android:summary="@string/lunaris_bar_motion_description">
-
-            <extra
-                android:name="page"
-                android:value="motion" />
-
-        </Preference>
-
-        <Preference
             android:key="media"
             android:title="@string/lunaris_bar_media"
             android:fragment="org.lunaris.settings.fragments.statusbar.DynamicIslandSettings"
@@ -60,30 +36,6 @@
             <extra
                 android:name="page"
                 android:value="media" />
-
-        </Preference>
-
-        <Preference
-            android:key="gestures"
-            android:title="@string/lunaris_bar_gestures"
-            android:fragment="org.lunaris.settings.fragments.statusbar.DynamicIslandSettings"
-            android:summary="@string/lunaris_bar_gestures_description">
-
-            <extra
-                android:name="page"
-                android:value="gestures" />
-
-        </Preference>
-
-        <Preference
-            android:key="cards"
-            android:title="@string/lunaris_bar_cards"
-            android:fragment="org.lunaris.settings.fragments.statusbar.LunarisBarCardsSettings"
-            android:summary="@string/lunaris_bar_cards_description">
-
-            <extra
-                android:name="page"
-                android:value="cards" />
 
         </Preference>
 
