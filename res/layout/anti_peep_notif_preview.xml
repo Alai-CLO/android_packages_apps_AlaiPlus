@@ -11,7 +11,7 @@
     android:paddingTop="16dp"
     android:paddingBottom="12dp">
 
-    <!-- Phone preview showing notification cards with live privacy blur and shade -->
+    <!-- Phone preview showing notification cards with live privacy shade -->
     <FrameLayout
         android:layout_width="148dp"
         android:layout_height="276dp"

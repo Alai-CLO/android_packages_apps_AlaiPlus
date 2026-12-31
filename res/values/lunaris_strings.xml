@@ -3348,10 +3348,10 @@
     <string name="anti_peeping_reset_done">Anti-Peeping position reset</string>
     <string name="anti_peeping_notif_category">Notifications only</string>
     <string name="anti_peeping_notif_title">Notification Anti-Peeping</string>
-    <string name="anti_peeping_notif_summary">Blur and shade notification cards in the shade, lock screen and heads-up popups. Automatically turns off when Anti-Peeping is enabled.</string>
+    <string name="anti_peeping_notif_summary">Grey out notification cards in the shade, lock screen and heads-up popups. Automatically turns off when Anti-Peeping is enabled.</string>
     <string name="anti_peeping_notif_preview_hint">Live preview of how notification cards appear when Notification Anti-Peeping is enabled.</string>
     <string name="anti_peeping_notif_strength_title">Notification shade strength</string>
-    <string name="anti_peeping_notif_strength_summary">Adjust blur and shading intensity on notification cards</string>
+    <string name="anti_peeping_notif_strength_summary">Adjust shading intensity on notification cards</string>
 
     <!-- Parallel Space -->
     <string name="parallel_space_title">Parallel Space</string>

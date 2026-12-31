@@ -6,8 +6,6 @@ package org.lunaris.settings.fragments.miscellaneous;
 
 import android.content.ContentResolver;
 import android.database.ContentObserver;
-import android.graphics.RenderEffect;
-import android.graphics.Shader;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
@@ -217,28 +215,13 @@ public class AntiPeepingSettings extends SettingsPreferenceFragment {
             return;
         }
         int clamped = Math.max(10, Math.min(95, strength));
-        float density = getResources().getDisplayMetrics().density;
-        float scrimAlpha =
-                Math.max(20, Math.min(210, Math.round((clamped / 100f) * 220f))) / 255f;
-        float blurPx = (2f + (clamped / 100f) * 18f) * 0.55f * density;
-        RenderEffect blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
+        float scrimAlpha = Math.max(25, Math.min(242, Math.round((clamped / 100f) * 255f))) / 255f;
 
-        int[] contentIds = {
-                R.id.anti_peep_notif_preview_content_1,
-                R.id.anti_peep_notif_preview_content_2,
-                R.id.anti_peep_notif_preview_content_3,
-        };
         int[] scrimIds = {
                 R.id.anti_peep_notif_preview_scrim_1,
                 R.id.anti_peep_notif_preview_scrim_2,
                 R.id.anti_peep_notif_preview_scrim_3,
         };
-        for (int contentId : contentIds) {
-            View content = mNotifPreviewPref.findViewById(contentId);
-            if (content != null) {
-                content.setRenderEffect(blur);
-            }
-        }
         for (int scrimId : scrimIds) {
             View scrim = mNotifPreviewPref.findViewById(scrimId);
             if (scrim != null) {
