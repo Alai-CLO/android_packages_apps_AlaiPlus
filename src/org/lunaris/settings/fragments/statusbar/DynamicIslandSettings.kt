@@ -62,6 +62,29 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
             }
         }
         when (page) {
+            "appearance" -> {
+                findPreference<ListPreference>("eye_shape")?.let { pref ->
+                    pref.entries = alaiCapsuleEyeKeys.map { label("eye_$it") }.toTypedArray()
+                    pref.entryValues = alaiCapsuleEyeKeys.toTypedArray()
+                    val current = editor.config.text("eye_shape", "auto")
+                    pref.value = if (current in alaiCapsuleEyeKeys) current else "auto"
+                    pref.summary = pref.entry
+                    pref.setOnPreferenceChangeListener { _, next ->
+                        changed(editor.put("eye_shape" to next.toString()))
+                    }
+                }
+                val styleIndex = editor.config.integer("capsule_style", 0, 0, 4)
+                findPreference<Preference>("capsule_blur")?.isVisible = styleIndex == 0 || styleIndex == 3
+                findPreference<Preference>("ios_idle")?.isVisible = styleIndex == 4
+                findPreference<Preference>("one_cards")?.isVisible = styleIndex == 1
+                findPreference<Preference>("one_grey")?.isVisible = styleIndex == 1
+                findPreference<Preference>("origin_glow")?.isVisible = styleIndex == 2
+            }
+            "media" -> {
+                val styleIndex = editor.config.integer("capsule_style", 0, 0, 4)
+                findPreference<Preference>("equalizer")?.isVisible =
+                    styleIndex != 1 && editor.available(lunarisBarMediaOptions.first { it.key == "equalizer" })
+            }
             "main" -> findPreference<Preference>("reset_all")?.setOnPreferenceClickListener {
                 showDialog(AlertDialog.Builder(requireContext())
                     .setTitle(R.string.lunaris_bar_reset_all)

@@ -2940,7 +2940,7 @@
     <string name="md3_system_animation_style">MD3 spring</string>
 
     <!-- Dynamic island -->
-    <string name="status_bar_dynamic_island_title">Lunaris Bar</string>
+    <string name="status_bar_dynamic_island_title">Alai Capsule</string>
     <string name="status_bar_dynamic_island_summary">Customize chips, cards, colors, and gestures</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>

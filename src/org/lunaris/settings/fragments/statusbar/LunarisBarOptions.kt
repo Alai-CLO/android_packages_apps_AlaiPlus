@@ -90,28 +90,51 @@ internal val lunarisBarShapeNames =
         "heart",
     )
 
+internal val alaiCapsuleEyeKeys =
+    listOf(
+        "auto",
+        "dot",
+        "hole",
+        "large",
+        "huge",
+        "pill",
+        "long",
+        "left",
+        "right",
+        "left_pill",
+        "right_pill",
+        "drop",
+        "wide_drop",
+        "tall",
+        "notch",
+        "wide",
+        "none",
+    )
+
 internal val lunarisBarAppearanceOptions =
     listOf(
-        LunarisBarOption("theme", "choice", choices = listOf("follow_system", "light", "dark")),
+        LunarisBarOption(
+            "capsule_style",
+            "choice",
+            default = 0,
+            choices = listOf("style_color", "style_one", "style_origin", "style_harmony", "style_ios"),
+        ),
         LunarisBarOption("capsule_blur", default = 1),
-        LunarisBarOption("companion", default = 1),
-        LunarisBarOption("mini_alignment", "choice", choices = listOf("center", "left", "right")),
+        LunarisBarOption("tap_opens_app", default = 0),
+        LunarisBarOption("auto_open", default = 0),
+        LunarisBarOption("ios_idle", default = 1),
         LunarisBarOption(
-            "status_bar_dynamic_island_width_scale",
-            "slider",
-            100,
-            70,
-            140,
-            system = true,
+            "one_cards",
+            "choice",
+            default = 0,
+            choices = listOf("one_cards_auto", "one_cards_light", "one_cards_dark"),
         ),
-        LunarisBarOption(
-            "status_bar_dynamic_island_height_scale",
-            "slider",
-            100,
-            70,
-            140,
-            system = true,
-        ),
+        LunarisBarOption("one_grey", default = 0),
+        LunarisBarOption("origin_glow", default = 1),
+        LunarisBarOption("eye_wide_adj", "slider", 0, -20, 40),
+        LunarisBarOption("eye_high_adj", "slider", 0, -20, 40),
+        LunarisBarOption("extra_width", "slider", 0, -60, 120),
+        LunarisBarOption("offset_x", "slider", 0, -200, 200),
         LunarisBarOption("offset_y", "slider", 0, -24, 100),
     )
 
